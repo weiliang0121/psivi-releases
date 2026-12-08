@@ -18,6 +18,4 @@ npx vite@5.4.21 preview --outDir docs --host 127.0.0.1 --port 4173 --strictPort
 
 [60 秒短片](docs/assets/psivi-60s.mp4)录自 Mac 版里的真实项目会话，依次展示输入需求、执行时间线、逐步查看、交付回复、耗时与用量、并行协作，以及 Mermaid 图、文档预览、图片查看和 Team 工作群。首页各段的截图取自同一批录屏。手机画面来自移动客户端的演示会话。
 
-[Rendx 项目回放](docs/assets/psivi-rendx.mp4)展示真实会话的时间线、用量、交付产物，以及 Rendx Playground 中的运行结果。
-
 页面图标的许可见 [Lucide 许可](docs/assets/lucide-LICENSE.txt)。
