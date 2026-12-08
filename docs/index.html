@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151111" />
+    <script>
+      try {
+        var theme = localStorage.getItem("psivi-site-theme");
+        if (theme !== "light" && theme !== "dark")
+          theme = matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <meta
+      name="description"
+      content="在 Mac 上接入自己的模型，让 Psivi 在本地项目里读代码、改文件、跑命令。看 60 秒短片：执行时间线、逐步查看、交付证据、用量与并行协作。"
+    />
+    <title>Psivi · 在本地项目里与 AI 协作</title>
+    <link rel="icon" href="./assets/psivi-favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./site.css" />
+    <script src="./site.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <defs>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+          <path d="M7 7h10v10"></path>
+          <path d="M7 17 17 7"></path>
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M12 15V3"></path>
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <path d="m7 10 5 5 5-5"></path>
+        </symbol>
+        <symbol id="i-maximize-2" viewBox="0 0 24 24">
+          <path d="M15 3h6v6"></path>
+          <path d="m21 3-7 7"></path>
+          <path d="m3 21 7-7"></path>
+          <path d="M9 21H3v-6"></path>
+        </symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24">
+          <path d="m6 9 6 6 6-6"></path>
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path
+            d="m8 5 11 7-11 7z"
+            fill="currentColor"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+          />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="mast" id="top">
+      <div class="shell header">
+        <a class="identity" href="#top" aria-label="Psivi 首页"
+          ><svg class="brand-lockup" viewBox="0 0 223 70" aria-hidden="true">
+            <use
+              href="./assets/psivi-logo.svg#cactus"
+              width="51"
+              height="58"
+              class="brand-cactus"
+            ></use>
+            <use
+              href="./assets/psivi-logo.svg#letters"
+              x="64"
+              width="159"
+              height="69"
+              fill="currentColor"
+            ></use></svg
+        ></a>
+        <nav aria-label="主导航">
+          <a href="#film">短片</a><a href="#workspace">工作方式</a
+          ><a href="#more">更多</a><a href="#iphone">iPhone</a>
+        </nav>
+        <button
+          type="button"
+          class="theme-switch"
+          hidden
+          aria-label="切换到浅色"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <a
+          class="header-release"
+          href="https://github.com/weiliang0121/psivi-releases/releases"
+          >版本记录
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-arrow-up-right"></use></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="shell hero-copy">
+          <p class="eyebrow">Psivi for Mac</p>
+          <h1 id="hero-title">
+            从一句话，<wbr /><span class="keep-words">到一次交付。</span>
+          </h1>
+          <p class="lede">
+            接入自己的模型，让 Psivi 在本地项目里读代码、改文件、跑命令。<br
+              class="wide"
+            />过程留在时间线里，交付时写明验证到了哪一步。
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button primary"
+              data-download
+              href="https://github.com/weiliang0121/psivi-releases/releases/latest"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#i-download"></use>
+              </svg>
+              下载 Mac 版</a
+            >
+            <a class="button secondary" href="#film" data-start-film
+              ><svg class="icon" aria-hidden="true">
+                <use href="#i-play"></use>
+              </svg>
+              看 60 秒短片</a
+            >
+          </div>
+          <p class="system-note">Apple Silicon <span>·</span> macOS 13+</p>
+        </div>
+      </section>
+      <section id="film" class="film shell" aria-labelledby="film-title">
+        <h2 id="film-title" class="visually-hidden">60 秒短片</h2>
+        <div class="screen">
+          <video
+            id="feature-film"
+            controls
+            playsinline
+            preload="none"
+            width="1920"
+            height="1080"
+            poster="./assets/psivi-60s-poster.webp?v=e7f70671"
+            aria-label="Psivi 60 秒短片，从输入一句需求到查看交付、用量和并行协作"
+          >
+            <source src="./assets/psivi-60s.mp4?v=e7f70671" type="video/mp4" />
+            <a href="./assets/psivi-60s.mp4?v=e7f70671">打开 MP4 短片</a>
+          </video>
+          <button
+            class="cover-play"
+            type="button"
+            hidden
+            aria-label="播放 Psivi 60 秒短片"
+          >
+            <span class="play-disc"
+              ><svg class="icon" aria-hidden="true">
+                <use href="#i-play"></use></svg></span
+            ><span>播放短片 · 60 秒</span>
+          </button>
+        </div>
+        <nav class="chapters" aria-label="短片章节" hidden>
+          <button type="button" data-seek="0" data-chapter="ask">
+            <time datetime="PT0S">00:00</time><span>一句话</span>
+          </button>
+          <button type="button" data-seek="5" data-chapter="run">
+            <time datetime="PT5S">00:05</time><span>读、改、运行</span>
+          </button>
+          <button type="button" data-seek="12.5" data-chapter="step">
+            <time datetime="PT12.5S">00:12</time><span>点开每一步</span>
+          </button>
+          <button type="button" data-seek="22.5" data-chapter="proof">
+            <time datetime="PT22.5S">00:22</time><span>交付证据</span>
+          </button>
+          <button type="button" data-seek="30" data-chapter="usage">
+            <time datetime="PT30S">00:30</time><span>时间与用量</span>
+          </button>
+          <button type="button" data-seek="40" data-chapter="parallel">
+            <time datetime="PT40S">00:40</time><span>并行协作</span>
+          </button>
+          <button type="button" data-seek="47.5" data-chapter="more">
+            <time datetime="PT47.5S">00:47</time><span>还有这些</span>
+          </button>
+        </nav>
+        <p class="film-note">画面录自 Mac 版里的真实项目会话，有声。</p>
+      </section>
+
+      <section id="workspace" class="story shell" aria-label="一次交付的经过">
+        <article class="beat">
+          <div class="beat-copy">
+            <span class="index">01</span>
+            <h2>它在你的项目里<br />读、改、运行。</h2>
+            <p>
+              说清要什么，Psivi
+              自己去翻目录、读文件、改代码、跑测试。时间线随着执行一行行长出来，中途可以补充要求，也可以随时停下。
+            </p>
+            <a class="text-link" href="?chapter=run#film">看这一段</a>
+          </div>
+          <a
+            class="shot"
+            href="./assets/film-run.webp"
+            data-zoom
+            data-caption="执行时间线 · 正在思考、列目录、运行命令"
+            aria-label="放大查看执行时间线"
+            ><img
+              loading="lazy"
+              decoding="async"
+              width="2000"
+              height="1125"
+              src="./assets/film-run.webp"
+              alt="一轮执行的时间线，逐行列出列目录、运行命令和读取文件的步骤与耗时"
+          /></a>
+        </article>
+        <article class="beat">
+          <div class="beat-copy">
+            <span class="index">02</span>
+            <h2>每一步<br />都能点开看。</h2>
+            <p>
+              点开任意一步，对话旁边就是它改的那几行、跑的那条命令和输出。先看过程，再看结论。
+            </p>
+            <a class="text-link" href="?chapter=step#film">看这一段</a>
+          </div>
+          <a
+            class="shot"
+            href="./assets/film-step.webp"
+            data-zoom
+            data-caption="步骤详情 · 这一步新增的测试代码"
+            aria-label="放大查看步骤详情"
+            ><img
+              loading="lazy"
+              decoding="async"
+              width="2000"
+              height="1125"
+              src="./assets/film-step.webp"
+              alt="左侧打开一个编辑步骤新增的测试代码，右侧是这一轮的时间线和回复"
+          /></a>
+        </article>
+        <article class="beat">
+          <div class="beat-copy">
+            <span class="index">03</span>
+            <h2>交付<br />带着证据。</h2>
+            <p>
+              回复里写明改了什么、验证到哪一步，也写明哪些没做到。图中这一轮列出了查到的缺陷，报告
+              1770 条测试全过，并另起一段说明两处仍未解决。
+            </p>
+            <a class="text-link" href="?chapter=proof#film">看这一段</a>
+          </div>
+          <a
+            class="shot"
+            href="./assets/film-proof.webp"
+            data-zoom
+            data-caption="交付回复 · 缺陷表、验证结果与未解决的问题"
+            aria-label="放大查看交付回复"
+            ><img
+              loading="lazy"
+              decoding="async"
+              width="2000"
+              height="1125"
+              src="./assets/film-proof.webp"
+              alt="一条交付回复，包含缺陷表、完整检查的结果和两点如实说明"
+          /></a>
+        </article>
+      </section>
+
+      <section id="usage" class="ledger" aria-labelledby="usage-title">
+        <div class="shell">
+          <div class="ledger-head">
+            <div>
+              <span class="index">04</span>
+              <h2 id="usage-title">时间和 tokens 花在哪，<br />一眼看清。</h2>
+            </div>
+            <p>
+              每一轮都能展开耗时分布，整个会话有逐请求的缓存命中曲线。下面是片中那个项目会话的实际数字。
+            </p>
+          </div>
+          <dl class="figures">
+            <div>
+              <dt>对话轮次</dt>
+              <dd>101</dd>
+            </div>
+            <div>
+              <dt>模型请求</dt>
+              <dd>7,352</dd>
+            </div>
+            <div>
+              <dt>输入缓存命中</dt>
+              <dd>98.5<small>%</small></dd>
+            </div>
+          </dl>
+          <div class="pair">
+            <a
+              class="shot"
+              href="./assets/film-timing.webp"
+              data-zoom
+              data-caption="耗时分布 · 一轮 29 分 41 秒花在了哪里"
+              aria-label="放大查看耗时分布"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="2000"
+                height="1125"
+                src="./assets/film-timing.webp"
+                alt="一轮执行的耗时分布，环形图按模型、命令和文件操作拆分"
+            /></a>
+            <a
+              class="shot"
+              href="./assets/film-cache.webp"
+              data-zoom
+              data-caption="会话缓存与模型用量 · 逐请求缓存命中率"
+              aria-label="放大查看会话缓存与模型用量"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="2000"
+                height="1125"
+                src="./assets/film-cache.webp"
+                alt="会话缓存看板，显示 98.5% 缓存命中率、7352 次请求和逐请求曲线"
+            /></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="story shell" aria-label="并行协作">
+        <article class="beat">
+          <div class="beat-copy">
+            <span class="index">05</span>
+            <h2>一个不够，<br />就分给几个同时做。</h2>
+            <p>
+              把任务拆给几个智能体并行处理。可以切到任意一个看它的过程，协作耗时表列出每一批的历时和各自的报告时间。
+            </p>
+            <a class="text-link" href="?chapter=parallel#film">看这一段</a>
+          </div>
+          <a
+            class="shot"
+            href="./assets/film-parallel.webp"
+            data-zoom
+            data-caption="并行协作 · 每一批任务的历时"
+            aria-label="放大查看并行协作"
+            ><img
+              loading="lazy"
+              decoding="async"
+              width="2000"
+              height="1125"
+              src="./assets/film-parallel.webp"
+              alt="协作耗时表，列出几批并行任务各自的历时和报告时间"
+          /></a>
+        </article>
+      </section>
+
+      <section id="more" class="more shell" aria-labelledby="more-title">
+        <div class="more-head">
+          <span class="index">06</span>
+          <h2 id="more-title">还有这些。</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <a
+              class="shot"
+              href="./assets/film-diagram.webp"
+              data-zoom
+              data-caption="回复里的 Mermaid 流程图"
+              aria-label="放大查看流程图"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="2000"
+                height="1125"
+                src="./assets/film-diagram.webp"
+                alt="回复正文里画出的流程图"
+            /></a>
+            <h3>画图</h3>
+            <p>
+              Mermaid 流程图和时序图直接画在回复里，可以放大，也可以看源码。
+            </p>
+          </article>
+          <article class="card">
+            <a
+              class="shot"
+              href="./assets/film-doc.webp"
+              data-zoom
+              data-caption="在对话旁预览项目文档"
+              aria-label="放大查看文档预览"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="2000"
+                height="1125"
+                src="./assets/film-doc.webp"
+                alt="对话左侧打开一份 Markdown 文档，带图和表格"
+            /></a>
+            <h3>看文档</h3>
+            <p>
+              点回复里的文件名，在对话旁边打开它。Markdown
+              按排版显示，也能切回源码。
+            </p>
+          </article>
+          <article class="card">
+            <a
+              class="shot"
+              href="./assets/film-image.webp"
+              data-zoom
+              data-caption="查看对话里的图片附件"
+              aria-label="放大查看图片附件"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="2000"
+                height="1125"
+                src="./assets/film-image.webp"
+                alt="对话左侧打开一张带标注的截图附件"
+            /></a>
+            <h3>贴图片</h3>
+            <p>把标注过的截图贴进需求里，之后随时在旁边打开，缩放着看。</p>
+          </article>
+          <article class="card">
+            <a
+              class="shot"
+              href="./assets/film-team.webp"
+              data-zoom
+              data-caption="Team 工作群里的交接消息"
+              aria-label="放大查看 Team 工作群"
+              ><img
+                loading="lazy"
+                decoding="async"
+                width="2000"
+                height="1125"
+                src="./assets/film-team.webp"
+                alt="Team 工作群里项目经理与开发之间的交接、结果和提问消息"
+            /></a>
+            <h3>拉个工作群</h3>
+            <p>
+              给成员分配角色。项目经理派活、开发交结果，需要你决定时会来问你。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="iphone" class="mobile shell" aria-labelledby="iphone-title">
+        <div class="mobile-copy">
+          <span class="index">Psivi for iPhone</span>
+          <h2 id="iphone-title">离开桌面，<br />接着聊。</h2>
+          <p>
+            在 iPhone 上独立对话，也可以配对同一局域网中的
+            Mac，查看项目进展，回复等你决定的问题。
+          </p>
+          <details class="pair-help">
+            <summary>
+              如何连接我的 Mac
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-chevron-down"></use>
+              </svg>
+            </summary>
+            <ol>
+              <li>让 Mac 和 iPhone 连接可以互访的同一局域网。</li>
+              <li>打开 Mac 端「设置 → 设备 → 配对 iPhone」。</li>
+              <li>
+                在 iPhone 的「Mac 设备」中扫描二维码，核对数字后在 Mac 上确认。
+              </li>
+            </ol>
+          </details>
+          <small>iPhone 版通过 TestFlight 邀请测试。</small>
+        </div>
+        <div class="phone-stage">
+          <div class="phone-frame">
+            <img
+              src="./assets/iphone.webp"
+              loading="lazy"
+              alt="Psivi iPhone 版的中文项目助手对话"
+              width="780"
+              height="1688"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="closing shell" aria-labelledby="closing-title">
+        <svg class="closing-mark" viewBox="0 0 51 58" aria-hidden="true">
+          <use
+            href="./assets/psivi-logo.svg#cactus"
+            width="51"
+            height="58"
+            class="brand-cactus"
+          ></use>
+        </svg>
+        <h2 id="closing-title">在自己的项目里试一次。</h2>
+        <div class="hero-actions">
+          <a
+            class="button primary"
+            data-download
+            href="https://github.com/weiliang0121/psivi-releases/releases/latest"
+            ><svg class="icon" aria-hidden="true">
+              <use href="#i-download"></use>
+            </svg>
+            下载 Mac 版</a
+          >
+          <a
+            class="button secondary"
+            href="https://github.com/weiliang0121/psivi-releases/releases"
+            >版本记录
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-arrow-up-right"></use></svg
+          ></a>
+        </div>
+        <p class="system-note">Apple Silicon <span>·</span> macOS 13+</p>
+      </section>
+    </main>
+    <footer class="shell footer">
+      <a class="identity" href="#top" aria-label="返回 Psivi 首页"
+        ><svg class="brand-lockup" viewBox="0 0 223 70" aria-hidden="true">
+          <use
+            href="./assets/psivi-logo.svg#cactus"
+            width="51"
+            height="58"
+            class="brand-cactus"
+          ></use>
+          <use
+            href="./assets/psivi-logo.svg#letters"
+            x="64"
+            width="159"
+            height="69"
+            fill="currentColor"
+          ></use></svg
+      ></a>
+      <div>
+        <a href="./brand/">品牌标志</a>
+        <a href="https://github.com/weiliang0121/psivi-releases"
+          >GitHub
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-arrow-up-right"></use></svg></a
+        ><a href="https://github.com/weiliang0121/psivi-releases/releases"
+          >版本记录
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-arrow-up-right"></use></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog id="viewer" aria-labelledby="viewer-caption">
+      <div class="viewer-bar">
+        <span id="viewer-caption"></span
+        ><button type="button" aria-label="关闭大图" autofocus>
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <img id="viewer-image" alt="" />
+    </dialog>
+  </body>
+</html>

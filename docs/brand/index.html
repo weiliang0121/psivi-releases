@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>psivi · 品牌标志</title>
+    <link rel="icon" href="../assets/psivi-favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./brand.css" />
+    <noscript
+      ><style>
+        .settings {
+          visibility: hidden;
+        }
+      </style></noscript
+    >
+    <script src="./brand.js" defer></script>
+  </head>
+  <body>
+    <header class="bar wrap">
+      <h1>品牌标志</h1>
+      <a href="../">返回官网 <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="wrap">
+      <section class="proof" data-paper="black" aria-label="psivi 标志预览">
+        <div class="settings">
+          <fieldset>
+            <legend>外观</legend>
+            <label
+              ><input type="radio" name="texture" value="solid" checked /><span
+                >纯色</span
+              ></label
+            ><label
+              ><input type="radio" name="texture" value="dots" /><span
+                >点阵</span
+              ></label
+            >
+          </fieldset>
+          <fieldset>
+            <legend>底色</legend>
+            <label
+              ><input type="radio" name="paper" value="black" checked /><span
+                >黑底</span
+              ></label
+            ><label
+              ><input type="radio" name="paper" value="white" /><span
+                >白底</span
+              ></label
+            >
+          </fieldset>
+        </div>
+        <div class="stage">
+          <svg
+            class="signature"
+            id="large-lockup"
+            viewBox="0 0 260 237"
+            role="img"
+            aria-label="psivi，圆角像素仙人掌与小写像素字标"
+          >
+            <defs>
+              <pattern
+                id="dot-surface"
+                patternUnits="userSpaceOnUse"
+                width="1"
+                height="1"
+              >
+                <rect class="dot-base" width="1" height="1" />
+                <rect class="dot-ink" x=".08" y=".08" width=".84" height=".84" rx=".22" />
+              </pattern>
+            </defs>
+            <use
+              class="mark"
+              href="../assets/psivi-logo.svg#cactus"
+              x="80" y="0" width="100" height="117"
+            />
+            <use
+              class="letters"
+              href="../assets/psivi-logo.svg#letters"
+              x="0" y="128" width="260" height="109"
+            />
+          </svg>
+        </div>
+        <div class="stage-foot">
+          <span>图形与字标</span
+          ><a
+            class="download"
+            id="lockup-download"
+            href="../assets/psivi-logo.svg"
+            download="psivi-logo.svg"
+            >下载组合标志 <span aria-hidden="true">↓</span></a
+          >
+        </div>
+      </section>
+      <section class="usage" aria-label="实际尺寸与应用">
+        <div class="sample horizontal">
+          <h2>横排组合</h2>
+          <svg
+            class="horizontal-signature"
+            viewBox="0 0 223 70"
+            role="img"
+            aria-label="横排 psivi 标志"
+          >
+            <use
+              class="mark"
+              href="../assets/psivi-logo.svg#cactus"
+              x="0"
+              y="0"
+              width="51"
+              height="58"
+            />
+            <use
+              class="letters"
+              href="../assets/psivi-logo.svg#letters"
+              x="64"
+              y="0"
+              width="159"
+              height="69"
+            />
+          </svg>
+          <a href="../assets/psivi-logo.svg" download
+            >下载横排 SVG <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <div class="sample icons">
+          <h2>应用图标</h2>
+          <div class="sizes">
+            <figure>
+              <img
+                src="../assets/psivi-favicon.svg"
+                width="64"
+                height="64"
+                alt="64 像素图标"
+              />
+              <figcaption>64 px</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="../assets/psivi-favicon.svg"
+                width="32"
+                height="32"
+                alt="32 像素图标"
+              />
+              <figcaption>32 px</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="../assets/psivi-favicon.svg"
+                width="16"
+                height="16"
+                alt="16 像素图标"
+              />
+              <figcaption>16 px</figcaption>
+            </figure>
+          </div>
+          <a href="../assets/psivi-favicon.svg" download
+            >下载图标 SVG <span aria-hidden="true">↓</span></a
+          >
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
